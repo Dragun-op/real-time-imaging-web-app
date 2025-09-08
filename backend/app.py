@@ -46,12 +46,19 @@ def upload_file():
             timestamp=datetime.utcnow(),
             status="pending",
             thumbnail_path=thumb_path,
+            file_name=file.filename
         )
         db.add(case)
         db.commit()
         db.refresh(case)
 
-        return jsonify({"message": "File uploaded", "case_id": case.id})
+        # FIXED: return file name & severity so frontend can display
+        return jsonify({
+            "message": "File uploaded",
+            "case_id": case.id,
+            "file_name": case.file_name,
+            "severity_score": round(case.severity_score, 4)
+        })
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -98,4 +105,4 @@ def predict():
         return jsonify({"error": f"Processing failed: {str(e)}"}), 500
 
 if __name__ == "__main__":
-    app.run(debug=app.config["DEBUG"], port=8080)
+    app.run(debug=app.config["DEBUG"], port=5000)

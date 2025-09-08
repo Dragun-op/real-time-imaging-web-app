@@ -15,6 +15,7 @@ class Case(Base):
     timestamp = Column(DateTime)
     status = Column(String)
     thumbnail_path = Column(String)
+    file_name = Column(String)  
 
     def as_dict(self):
         return {
@@ -24,7 +25,8 @@ class Case(Base):
             "patient_age": self.patient_age,
             "patient_sex": self.patient_sex,
             "severity_score": self.severity_score,
-            "timestamp": self.timestamp.isoformat(),
+            "timestamp": self.timestamp.isoformat() if self.timestamp else None,
             "status": self.status,
-            "thumbnail_path": self.thumbnail_path
+            "thumbnail_path": self.thumbnail_path,
+            "file_name": self.file_name   
         }
