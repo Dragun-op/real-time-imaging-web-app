@@ -8,6 +8,9 @@ class Case(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     patient_id = Column(String, index=True)
+    patient_name = Column(String, nullable=True)
+    patient_age = Column(String, nullable=True)
+    patient_sex = Column(String, nullable=True)
     severity_score = Column(Float)
     timestamp = Column(DateTime)
     status = Column(String)
@@ -17,6 +20,9 @@ class Case(Base):
         return {
             "id": self.id,
             "patient_id": self.patient_id,
+            "patient_name": self.patient_name,
+            "patient_age": self.patient_age,
+            "patient_sex": self.patient_sex,
             "severity_score": self.severity_score,
             "timestamp": self.timestamp.isoformat(),
             "status": self.status,

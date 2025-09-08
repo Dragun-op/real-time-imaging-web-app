@@ -1,0 +1,10 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+}
+nav {
+  border-right: 1px solid #444;
+}
+.nav-link:hover {
+  background: #333;
+  border-radius: 6px;
+}
