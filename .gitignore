@@ -1,0 +1,79 @@
+# ------------------------
+# Python
+# ------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+
+# ------------------------
+# Virtual Environments
+# ------------------------
+.env
+env/
+venv/
+.venv/
+
+# ------------------------
+# Databases (local only)
+# ------------------------
+*.sqlite3
+*.db
+*.db-journal
+backend/cases.db
+
+# ------------------------
+# Uploads / Generated files
+# ------------------------
+backend/uploads/
+backend/thumbnails/
+
+# ------------------------
+# Logs
+# ------------------------
+*.log
+*.out
+*.err
+
+# ------------------------
+# OS Files
+# ------------------------
+.DS_Store
+Thumbs.db
+
+# ------------------------
+# IDE / Editor Settings
+# ------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ------------------------
+# Python Packaging
+# ------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ------------------------
+# Cache
+# ------------------------
+*.cache/
+.cache/
+.pytest_cache/
+__pypackages__/
+.mypy_cache/
+.pyre/
+.pytype/
+
+# ------------------------
+# Config / Secrets
+# ------------------------
+config.json
+*.secret
+*.key
+*.pem
+*.crt
